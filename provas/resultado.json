@@ -1,0 +1,50 @@
+{
+ "fontes_de_treino": 1460,
+ "fontes_de_fora": 124,
+ "letras_de_treino": 69045,
+ "familias_baixadas": 1360,
+ "parametros": 240081,
+ "treino_minutos": 31.5,
+ "treino_passos": 6000,
+ "alfabetos": 60,
+ "letras": 2880,
+ "juiz_nas_fontes_de_fora": 0.9585,
+ "juiz_de_primeira": 2774,
+ "juiz_no_final": 2835,
+ "refeitas": 108,
+ "sem_jeito": 25,
+ "diferenca_mediana": 13,
+ "diferenca_das_fontes_de_fora": 11,
+ "iguais_a_uma_do_treino": 21,
+ "linha_media": 115.7,
+ "linha_media_das_fontes": 108.7,
+ "piores": [
+  [
+   "Q",
+   0.7
+  ],
+  [
+   "O",
+   0.9
+  ],
+  [
+   "0",
+   0.95
+  ],
+  [
+   "Ó",
+   0.95
+  ],
+  [
+   "5",
+   0.967
+  ]
+ ],
+ "amostra": {
+  "passos": 8,
+  "calor": 0.4,
+  "vies": 0.3,
+  "tau": 0.8,
+  "tentativas": 3
+ }
+}

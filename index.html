@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abecedário: uma IA que inventa alfabetos de ponto cruz</title>
+<meta name="description" content="Escreva um nome. Um modelo de difusão treinado do zero inventa as letras na hora e borda ponto por ponto, no seu navegador.">
+<meta property="og:title" content="Abecedário: uma IA que inventa alfabetos de ponto cruz">
+<meta property="og:description" content="Escreva um nome e veja a IA bordar, em letras que ela inventa na hora.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mandelli05.github.io/abecedario/img/capa.png">
+<meta property="og:url" content="https://mandelli05.github.io/abecedario/">
+<meta name="theme-color" content="#c4202f">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="pano-de-cima">
+  <h1 class="so-leitor">Abecedário</h1>
+  <canvas id="titulo" role="img" aria-label="Abecedário, bordado em ponto cruz com letras que a própria IA inventou"></canvas>
+  <p class="lide">Escreva um nome. Uma IA treinada do zero inventa as letras na hora e borda ponto por ponto. Cada alfabeto é novo.</p>
+</header>
+
+<main>
+  <section class="bastidor" aria-label="Bordar um nome">
+    <form id="pedido" class="pedido">
+      <label for="nome">O que bordar</label>
+      <div class="linha">
+        <input id="nome" name="nome" type="text" maxlength="12" value="Maria" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="regra">
+        <button type="submit" id="bordar" class="forte" disabled>Carregando</button>
+      </div>
+      <p class="regra" id="regra">Até 12 letras. Vale letra, número e os acentos do português.</p>
+    </form>
+
+    <div class="mesa">
+      <figure class="lupa">
+        <canvas id="lupa" role="img" aria-label="A letra que está sendo bordada agora, ampliada"></canvas>
+        <figcaption id="lupa-texto">A letra da vez aparece aqui. O cinza é o palpite da IA. A cor é o ponto que ela já decidiu.</figcaption>
+      </figure>
+      <figure class="obra">
+        <canvas id="pano" role="img" aria-label="O pano com o nome bordado"></canvas>
+        <figcaption id="estado" role="status" aria-live="polite">O pano está em branco.</figcaption>
+      </figure>
+    </div>
+
+    <div class="acoes">
+      <fieldset class="linhas">
+        <legend>Cor da linha</legend>
+        <label><input type="radio" name="cor" value="#c4202f" checked><span style="--c:#c4202f"></span>vermelha</label>
+        <label><input type="radio" name="cor" value="#22307f"><span style="--c:#22307f"></span>anil</label>
+        <label><input type="radio" name="cor" value="#1d6a4b"><span style="--c:#1d6a4b"></span>verde</label>
+        <label><input type="radio" name="cor" value="#23262b"><span style="--c:#23262b"></span>preta</label>
+      </fieldset>
+      <div class="botoes">
+        <button type="button" id="outro" disabled>Outro alfabeto</button>
+        <button type="button" id="salvar" disabled>Salvar a imagem</button>
+        <button type="button" id="imprimir" disabled>Imprimir o gráfico</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="como" aria-labelledby="t-como">
+    <h2 id="t-como">Como funciona</h2>
+    <dl>
+      <div><dt>Aprendeu olhando letra</dt><dd id="d-aprendeu">Ela viu letras de fontes abertas, cada uma desenhada num quadro de 32 por 32 pontos. Ninguém ensinou o que é um A.</dd></div>
+      <div><dt>Borda do mais certo para o mais duvidoso</dt><dd>Começa com o pano todo em aberto. A cada passo dá um palpite para todos os pontos e fecha só aqueles de que tem mais certeza. Em 8 passos a letra está pronta. É difusão com máscara, da mesma família das IAs que geram imagem.</dd></div>
+      <div><dt>O estilo é um ponto num mapa</dt><dd>No treino ela arrumou as fontes num mapa de 24 números. Um alfabeto novo é um ponto sorteado nesse mapa, no meio das fontes que ela viu.</dd></div>
+      <div><dt>Confere o próprio bordado</dt><dd>Um segundo modelo, o leitor, tenta ler cada letra pronta. Se não reconhece, ela borda de novo, até 3 vezes. Ponto solto, sem vizinho, ela tira.</dd></div>
+    </dl>
+  </section>
+
+  <section class="prova" aria-labelledby="t-prova">
+    <h2 id="t-prova">A prova</h2>
+    <div id="prova"></div>
+    <img src="img/alfabetos.png" alt="Doze alfabetos inventados na prova, cada um numa linha, de A a Z com acentos." loading="lazy" width="2560" height="768">
+  </section>
+
+  <section class="limites" aria-labelledby="t-limites">
+    <h2 id="t-limites">O que ela não faz</h2>
+    <ul>
+      <li>Só letra maiúscula, número e os acentos do português. Não tem minúscula.</li>
+      <li>Às vezes uma letra sai mais grossa que as vizinhas. O estilo combina, mas não é perfeito.</li>
+      <li>O Q é a letra mais difícil: a perninha some e ele vira O.</li>
+      <li>Uma cor só por bordado, e a letra tem até 32 pontos de altura. Para um bordado pequeno, é grande.</li>
+    </ul>
+    <p class="origem">Eu trabalho numa loja de aviamentos. Fiz este projeto para juntar as duas coisas: linha e modelo.</p>
+    <p>As letras do treino vieram de fontes abertas do Google Fonts, com licença OFL ou Apache. <a href="https://github.com/mandelli05/abecedario/blob/main/FONTES.md">A lista está no repositório</a>.</p>
+    <p><a class="codigo" href="https://github.com/mandelli05/abecedario">Ver o código, o treino e a prova</a></p>
+  </section>
+</main>
+<footer>
+  <p>O modelo roda aqui, no seu navegador. O nome que você escreve não sai dele.</p>
+  <p>Feito por Matheus Mandelli, engenheiro de IA. <a href="https://mandelli05.github.io">Portfólio</a> <a href="https://github.com/mandelli05">GitHub</a> <a href="https://www.linkedin.com/in/matheusmandelli">LinkedIn</a></p>
+</footer>
+<div class="imprime" aria-hidden="true"><canvas id="grafico"></canvas><p id="grafico-texto"></p></div>
+<script type="module" src="js/pagina.js"></script>
+</body>
+</html>

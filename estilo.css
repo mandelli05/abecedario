@@ -1,0 +1,80 @@
+@font-face{font-family:"Jost";src:url(fontes/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Jost";src:url(fontes/jost-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--pano:#f6f7f4;--furo:#d9dcd6;--vermelho:#c4202f;--anil:#22307f;--grafite:#23262b;--cinza:#5d636b;--branco:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--grafite);font:400 18px/1.5 "Jost",system-ui,sans-serif;background-color:var(--pano);background-image:radial-gradient(var(--furo) 1px,transparent 1.2px);background-size:9px 9px}
+[hidden]{display:none!important}
+h1,h2,p,ul,dl,figure,fieldset{margin:0}
+a{color:var(--anil);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--anil);outline-offset:3px}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.pano-de-cima{max-width:1080px;margin:0 auto;padding:clamp(26px,5vw,56px) clamp(16px,4vw,36px) 0}
+#titulo{display:block;width:100%;max-width:820px;aspect-ratio:184/30}
+.lide{font-size:clamp(19px,2.2vw,23px);line-height:1.4;max-width:44ch;margin-top:clamp(12px,2vw,20px)}
+
+main{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+/* o bastidor: onde se borda. A borda tracejada é um alinhavo. */
+.bastidor{margin-top:clamp(22px,3.5vw,36px);background:var(--branco);border:3px dashed var(--vermelho);padding:clamp(16px,3vw,28px)}
+.pedido label{display:block;font-weight:700;margin-bottom:6px}
+.linha{display:flex;gap:10px}
+#nome{flex:1 1 auto;min-width:0;font:700 24px/1.2 "Jost",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--grafite);background:var(--pano);border:2px solid var(--grafite);border-radius:0;padding:10px 14px;min-height:52px}
+button{font:700 18px/1.15 "Jost",system-ui,sans-serif;color:var(--grafite);background:var(--branco);border:2px solid var(--grafite);border-radius:0;padding:11px 18px;min-height:48px;cursor:pointer}
+button:hover:not(:disabled){background:var(--pano)}
+button:disabled{opacity:.45;cursor:default}
+.forte{background:var(--vermelho);border-color:var(--vermelho);color:var(--branco);min-height:52px}
+.forte:hover:not(:disabled){background:#a81826}
+.regra{font-size:15px;color:var(--cinza);margin-top:6px}
+.mesa{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:clamp(14px,2.5vw,26px);margin-top:18px;align-items:start}
+.lupa canvas{display:block;width:100%;aspect-ratio:1;border:2px solid var(--grafite);background:var(--pano)}
+.obra canvas{display:block;width:100%;height:236px;border:2px solid var(--grafite);background:var(--pano)}
+figcaption{font-size:15px;line-height:1.4;color:var(--cinza);margin-top:8px;min-height:2.8em}
+#estado{color:var(--grafite);font-size:16px}
+.acoes{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between;margin-top:10px}
+.linhas{border:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.linhas legend{font-weight:700;padding:0;margin-bottom:6px}
+.linhas label{display:inline-flex;align-items:center;gap:7px;min-height:44px;cursor:pointer}
+.linhas input{position:absolute;opacity:0;width:1px;height:1px}
+.linhas span{width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--branco),0 0 0 3px var(--furo)}
+.linhas input:checked + span{box-shadow:0 0 0 2px var(--branco),0 0 0 4.5px var(--grafite)}
+.linhas input:focus-visible + span{outline:3px solid var(--anil);outline-offset:5px}
+.botoes{display:flex;flex-wrap:wrap;gap:10px}
+
+section + section{margin-top:clamp(44px,7vw,76px)}
+section > h2{font:700 clamp(28px,3.4vw,36px)/1.1 "Jost",system-ui,sans-serif;margin-bottom:14px}
+.como dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px 30px}
+.como dt{font-weight:700;font-size:20px;line-height:1.25;border-top:3px dashed var(--vermelho);padding-top:12px;margin-bottom:6px}
+.como dd{margin:0}
+.prova p{max-width:62ch}
+.prova p + p{margin-top:12px}
+.placar{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px;max-width:720px}
+.placar li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline}
+.placar .barra{grid-column:1/-1;height:12px;background:repeating-linear-gradient(90deg,var(--anil) 0 9px,transparent 9px 12px);width:calc(var(--v) * 1%)}
+.placar li.ia .barra{background:repeating-linear-gradient(90deg,var(--vermelho) 0 9px,transparent 9px 12px)}
+.placar .n{font-weight:700}
+.prova img{display:block;width:100%;height:auto;margin-top:22px;border:2px solid var(--grafite);background:var(--branco);image-rendering:pixelated}
+.limites ul{padding-left:22px;max-width:64ch;display:grid;gap:8px}
+.limites p{max-width:62ch;margin-top:14px}
+.codigo{font-weight:700}
+footer{max-width:1080px;margin:64px auto 0;padding:20px clamp(16px,4vw,36px) 44px;border-top:3px dashed var(--vermelho);font-size:16px;color:var(--cinza);display:grid;gap:6px}
+footer a{margin-left:10px}
+.imprime{display:none}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .mesa{grid-template-columns:minmax(0,1fr)}
+  .lupa{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center}
+  .lupa figcaption{margin:0;min-height:0}
+  .obra canvas{height:150px}
+  .linha{flex-wrap:wrap}
+  .forte{flex:1 1 100%}
+  .botoes button{flex:1 1 46%;padding:11px 8px}
+}
+@media print{
+  body{background:none}
+  body > *:not(.imprime){display:none!important}
+  .imprime{display:block;padding:10mm}
+  .imprime canvas{display:block;max-width:100%;height:auto}
+  .imprime p{font:400 12pt "Jost",sans-serif;margin-top:6mm}
+}
